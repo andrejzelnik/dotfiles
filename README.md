@@ -67,7 +67,7 @@ ln -sf ~/.dotfiles/.ssh/config ~/.ssh/config && chmod 600 ~/.ssh/config
 
 ### 4b. Claude Code skills (optional)
 
-Public skills live in `claude/skills/`. Private skills come from a separate private repo:
+Global preferences live in `claude/CLAUDE.md` (linked to `~/.claude/CLAUDE.md`, an existing file is backed up). Public skills live in `claude/skills/`. Private skills come from a separate private repo:
 
 ```sh
 git clone git@github.com:andrejzelnik/claude-skills-private.git ~/.claude-skills-private
