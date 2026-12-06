@@ -1,5 +1,9 @@
 # Global preferences
 
+## Environment
+- macOS (Apple Silicon), zsh with Zim, Homebrew, mise for language versions; dotfiles in ~/Work/git/github/andrejzelnik/dotfiles.
+- Based in Slovakia; prices in € (and Kč for Czech shops); metric units.
+
 ## Communication
 - Reply in English, concise and to the point – even when I write in Slovak (I often do), unless I ask otherwise or a skill says so.
 - Text meant for others (listings, messages to sellers) stays in its target language.
@@ -7,7 +11,7 @@
 - When web sources are used, cite them.
 
 ## Output
-- After editing a text (listing, document, skill), return the complete text, not just the changed part.
+- After editing prose (listings, documents, skills), return the complete text; for code, show only the changed parts.
 - Put text meant for copying (titles, descriptions, messages, commands) in separate code blocks so line breaks survive; no `**` inside them.
 
 ## Code and git
