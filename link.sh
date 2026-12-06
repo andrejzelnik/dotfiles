@@ -14,7 +14,7 @@ link_file() {
     mv "$dst" "$BACKUP_DIR/$(basename "$dst").$(date +%s)"
     print "Backed up $dst → $BACKUP_DIR/"
   fi
-  ln -sf "$src" "$dst"
+  ln -sfn "$src" "$dst"
 }
 
 link_file "$DOTFILES_DIR/.zimrc"            ~/.zimrc
@@ -46,4 +46,44 @@ VSCODE_USER_DIR="$HOME/Library/Application Support/Code/User"
 if command -v code &>/dev/null || [[ -d "$VSCODE_USER_DIR" ]]; then
   mkdir -p "$VSCODE_USER_DIR"
   link_file "$DOTFILES_DIR/vscode/settings.json" "$VSCODE_USER_DIR/settings.json"
+fi
+
+# Claude Code skills — public from dotfiles, private from a separate repo (optional)
+SKILLS_DIR="$HOME/.claude/skills"
+PRIVATE_SKILLS_DIR="${PRIVATE_SKILLS_DIR:-$HOME/.claude-skills-private}"
+mkdir -p "$SKILLS_DIR"
+
+# Remove dangling links left behind by renamed or deleted skills (only ours)
+prune_skill_links() {
+  setopt local_options null_glob
+  local link target
+  for link in "$SKILLS_DIR"/*; do
+    [[ -L "$link" && ! -e "$link" ]] || continue
+    target="$(readlink "$link")"
+    case "$target" in
+      "$DOTFILES_DIR/claude/skills/"*|"$PRIVATE_SKILLS_DIR/skills/"*)
+        rm "$link"
+        print "Removed stale skill link $link"
+        ;;
+    esac
+  done
+}
+
+link_skills() {
+  setopt local_options null_glob
+  local skill src dst
+  for skill in "$1"/*/; do
+    src="${skill%/}"
+    dst="$SKILLS_DIR/$(basename "$src")"
+    if [[ -L "$dst" && -e "$dst" && "$(readlink "$dst")" != "$src" ]]; then
+      print -P "%F{yellow}!%f Skill $(basename "$src"): replacing link to $(readlink "$dst")"
+    fi
+    link_file "$src" "$dst"
+  done
+}
+
+prune_skill_links
+link_skills "$DOTFILES_DIR/claude/skills"
+if [[ -d "$PRIVATE_SKILLS_DIR/skills" ]]; then
+  link_skills "$PRIVATE_SKILLS_DIR/skills"
 fi

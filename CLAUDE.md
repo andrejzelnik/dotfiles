@@ -10,6 +10,7 @@ macOS (Apple Silicon) dotfiles symlinked to `$HOME` via `install.sh`.
 
 - `.zimrc` `.zshrc` `.gitconfig` `.gitignore_global` `.tmux.conf` `.ssh/config` → `~/` equivalents
 - `.mise.toml` → `~/.config/mise/config.toml`, `starship.toml` → `~/.config/starship.toml`, `atuin/config.toml` → `~/.config/atuin/config.toml`
+- `claude/skills/<skill>/` → `~/.claude/skills/<skill>` (public skills); private skills from `~/.claude-skills-private/skills/` (cloned from `claude-skills-private` by `install.sh`) are linked the same way
 - `vscode/` → VS Code User dir, `macos.sh` → system defaults, `Brewfile` → Homebrew packages
 
 ## Conventions
