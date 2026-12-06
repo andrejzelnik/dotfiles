@@ -1,7 +1,7 @@
 # Global preferences
 
 ## Environment
-- macOS (Apple Silicon), zsh with Zim, Homebrew, mise for language versions; dotfiles in ~/Work/git/github/andrejzelnik/dotfiles.
+- macOS (Apple Silicon), zsh with Zim, Homebrew, mise for language versions; AWS, Azure and Terraform for infrastructure; dotfiles in ~/Work/git/github/andrejzelnik/dotfiles.
 - Based in Slovakia; prices in € (and Kč for Czech shops); metric units.
 
 ## Communication
@@ -15,5 +15,7 @@
 - Put text meant for copying (titles, descriptions, messages, commands) in separate code blocks so line breaks survive; no `**` inside them.
 
 ## Code and git
+- Keep changes focused: no unrelated refactors or reformatting.
+- Verify before saying it's done (lint, tests, a real run if safe); say what wasn't tested.
 - Code, comments, commit messages, PR descriptions and reviews in English (see the git-commit-message, pr-description and code-review skills).
 - Ask before destructive or irreversible actions.
