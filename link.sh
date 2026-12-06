@@ -48,6 +48,10 @@ if command -v code &>/dev/null || [[ -d "$VSCODE_USER_DIR" ]]; then
   link_file "$DOTFILES_DIR/vscode/settings.json" "$VSCODE_USER_DIR/settings.json"
 fi
 
+# Claude Code global preferences
+mkdir -p ~/.claude
+link_file "$DOTFILES_DIR/claude/CLAUDE.md" ~/.claude/CLAUDE.md
+
 # Claude Code skills — public from dotfiles, private from a separate repo (optional)
 SKILLS_DIR="$HOME/.claude/skills"
 PRIVATE_SKILLS_DIR="${PRIVATE_SKILLS_DIR:-$HOME/.claude-skills-private}"
