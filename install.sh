@@ -48,6 +48,18 @@ else
   git -C "$DOTFILES_DIR" pull
 fi
 
+info "Syncing private Claude skills..."
+PRIVATE_SKILLS_REPO="git@github.com:andrejzelnik/claude-skills-private.git"
+PRIVATE_SKILLS_DIR="$HOME/.claude-skills-private"
+if [[ -d "$PRIVATE_SKILLS_DIR" ]]; then
+  git -C "$PRIVATE_SKILLS_DIR" pull \
+    || print -P "%F{yellow}!%f Private skills: pull failed, skipping"
+elif git clone "$PRIVATE_SKILLS_REPO" "$PRIVATE_SKILLS_DIR"; then
+  success "Private skills cloned"
+else
+  print -P "%F{yellow}!%f Private skills: clone failed (see error above; no SSH key yet?), skipping — rerun 'make link' after cloning"
+fi
+
 info "Linking dotfiles..."
 zsh "$DOTFILES_DIR/link.sh"
 success "Dotfiles linked"

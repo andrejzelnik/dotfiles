@@ -65,6 +65,15 @@ mkdir -p ~/.ssh && chmod 700 ~/.ssh
 ln -sf ~/.dotfiles/.ssh/config ~/.ssh/config && chmod 600 ~/.ssh/config
 ```
 
+### 4b. Claude Code skills (optional)
+
+Public skills live in `claude/skills/`. Private skills come from a separate private repo:
+
+```sh
+git clone git@github.com:andrejzelnik/claude-skills-private.git ~/.claude-skills-private
+make -C ~/.dotfiles link   # symlinks each skill into ~/.claude/skills/
+```
+
 ### 5. Install tools
 
 ```sh
@@ -116,7 +125,7 @@ make macos
 | Target | Description |
 |--------|-------------|
 | `make install` | Full setup from scratch |
-| `make update` | Pull latest + sync brew packages, mise tools and zim modules |
+| `make update` | Pull latest (incl. private Claude skills) + sync brew packages, mise tools and zim modules + re-link |
 | `make link` | Re-link dotfiles only (runs `link.sh`) |
 | `make macos` | Apply macOS system defaults |
 | `make lint` | Run shellcheck on all shell scripts |
