@@ -22,4 +22,4 @@ macOS (Apple Silicon) dotfiles symlinked to `$HOME` via `install.sh`.
 
 ## Tasks
 
-`make install` | `make update` | `make link` | `make macos` | `make lint`
+`make install` | `make update` | `make link` | `make macos` | `make lint` | `make test`

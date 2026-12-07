@@ -128,7 +128,8 @@ make macos
 | `make update` | Pull latest (incl. private Claude skills) + sync brew packages, mise tools and zim modules + re-link |
 | `make link` | Re-link dotfiles only (runs `link.sh`) |
 | `make macos` | Apply macOS system defaults |
-| `make lint` | Run shellcheck on all shell scripts |
+| `make lint` | Run shellcheck and zsh syntax checks on all shell scripts |
+| `make test` | Smoke-test `link.sh` against a temporary HOME |
 
 ## Updating
 

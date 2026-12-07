@@ -13,4 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y --no-install-recommends zsh
       - run: make lint
+
+  link-test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: make test
