@@ -1,6 +1,10 @@
 repos:
-  - repo: https://github.com/koalaman/shellcheck-precommit
-    rev: v0.12.0
+  # Uses the Homebrew shellcheck via `make lint` (same flags and files as CI); no Docker needed
+  - repo: local
     hooks:
       - id: shellcheck
-        args: ["-s", "bash", "-e", "SC1090,SC1091"]
+        name: shellcheck (make lint)
+        entry: make lint
+        language: system
+        types: [shell]
+        pass_filenames: false

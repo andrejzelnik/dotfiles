@@ -69,6 +69,15 @@ info "Installing tools via Brewfile..."
 HOMEBREW_ACCEPT_EULA=Y brew bundle --file="$DOTFILES_DIR/Brewfile"
 success "Tools installed"
 
+info "Installing the repo's pre-commit hook..."
+if ! command -v pre-commit &>/dev/null; then
+  print -P "%F{yellow}!%f pre-commit not found, skipping — run 'pre-commit install' in $DOTFILES_DIR later"
+elif (cd "$DOTFILES_DIR" && pre-commit install); then
+  success "pre-commit hook installed"
+else
+  print -P "%F{yellow}!%f pre-commit hook install failed — run 'pre-commit install' in $DOTFILES_DIR"
+fi
+
 # ── 6. Zim modules ────────────────────────────────────────────────────────────
 info "Installing Zim modules..."
 export ZIM_HOME="${ZIM_HOME:-$HOME/.zim}"
