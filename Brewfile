@@ -60,5 +60,5 @@ cask "azure-cli"
 cask "claude-code"
 cask "visual-studio-code"
 
-# Screen saver
+# Flip clock (menu bar app since 2.x; no longer a screen saver)
 cask "fliqlo"
