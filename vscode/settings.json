@@ -28,11 +28,11 @@
     "**/.DS_Store": true,
     "**/__pycache__": true,
     "**/.pytest_cache": true,
-    "**/*.pyc": true
+    "**/*.pyc": true,
   },
   "files.associations": {
     "*.tfvars": "terraform",
-    "*.hcl": "terraform"
+    "*.hcl": "terraform",
   },
 
   // Search
@@ -42,7 +42,7 @@
     "**/.terraform": true,
     "**/.venv": true,
     "**/dist": true,
-    "**/.git": true
+    "**/.git": true,
   },
 
   // Terminal
@@ -68,35 +68,35 @@
   "explorer.confirmDragAndDrop": false,
   "telemetry.telemetryLevel": "off",
   "aws.telemetry": false,
-  "extensions.autoUpdate": false,
+  "extensions.autoUpdate": "off",
 
   // Extensions: Terraform
   "terraform.experimentalFeatures.validateOnSave": true,
   "[terraform]": {
-    "editor.defaultFormatter": "hashicorp.terraform"
+    "editor.defaultFormatter": "hashicorp.terraform",
   },
   "[terraform-vars]": {
-    "editor.defaultFormatter": "hashicorp.terraform"
+    "editor.defaultFormatter": "hashicorp.terraform",
   },
 
   // Extensions: YAML
   "yaml.validate": true,
   "yaml.schemas": {
     "https://json.schemastore.org/github-workflow.json": ".github/workflows/*.yml",
-    "https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json": "docker-compose*.yml"
+    "https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json": "docker-compose*.yml",
   },
 
   // Extensions: JSON
   "[json]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
   },
   "[jsonc]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
   },
 
   // Extensions: YAML (formatter override)
   "[yaml]": {
-    "editor.defaultFormatter": "redhat.vscode-yaml"
+    "editor.defaultFormatter": "redhat.vscode-yaml",
   },
 
   // Extensions: Python
@@ -105,15 +105,15 @@
     "editor.defaultFormatter": "charliermarsh.ruff",
     "editor.codeActionsOnSave": {
       "source.fixAll.ruff": "explicit",
-      "source.organizeImports.ruff": "explicit"
-    }
+      "source.organizeImports.ruff": "explicit",
+    },
   },
 
   // Extensions: Go
   "go.toolsManagement.autoUpdate": false,
   "[go]": {
     "editor.defaultFormatter": "golang.go",
-    "editor.insertSpaces": false
+    "editor.insertSpaces": false,
   },
 
   // Extensions: GitLens
@@ -123,6 +123,20 @@
   // Markdown
   "[markdown]": {
     "editor.wordWrap": "on",
-    "files.trimTrailingWhitespace": false
-  }
+    "files.trimTrailingWhitespace": false,
+  },
+  "gitlens.views.scm.grouped.views": {
+    "commits": true,
+    "branches": true,
+    "remotes": true,
+    "stashes": true,
+    "tags": true,
+    "worktrees": true,
+    "contributors": true,
+    "fileHistory": false,
+    "repositories": true,
+    "searchAndCompare": false,
+    "launchpad": true,
+  },
+  "claudeCode.preferredLocation": "panel",
 }
