@@ -4,7 +4,8 @@ HISTSIZE=50000
 SAVEHIST=50000
 setopt HIST_IGNORE_ALL_DUPS HIST_FIND_NO_DUPS HIST_REDUCE_BLANKS SHARE_HISTORY EXTENDED_HISTORY
 # zsh glob patterns, not regexes; keep in sync with history_filter in atuin/config.toml
-HISTORY_IGNORE="(*(TOKEN|PASSWORD|PASSWD|SECRET|KEY)*=*|vault login*|export AZURE*|export GCP*|export SOPS*)"
+# (#i) = case-insensitive like atuin's (?i); needs EXTENDED_GLOB (set by Zim)
+HISTORY_IGNORE="((#i)*(token|password|passwd|secret|api(_|)key|access(_|)key)[[:alnum:]_]#=*|vault login*|export (AZURE|GCP|SOPS)*)"
 
 # Editor
 export EDITOR=vim

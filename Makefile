@@ -1,7 +1,7 @@
 DOTFILES_DIR := $(CURDIR)
-SCRIPTS      := install.sh link.sh macos.sh
+SCRIPTS      := install.sh link.sh macos.sh tests/link_test.sh
 
-.PHONY: install update link macos lint help
+.PHONY: install update link macos lint test help
 
 install: ## Full setup from scratch
 	@zsh $(DOTFILES_DIR)/install.sh
@@ -24,9 +24,13 @@ link: ## Re-link dotfiles only
 macos: ## Apply macOS system defaults
 	@zsh $(DOTFILES_DIR)/macos.sh
 
-lint: ## Run shellcheck on all shell scripts
+lint: ## Run shellcheck and zsh syntax checks on all shell scripts
 	@shellcheck -s bash -e SC1090,SC1091 $(SCRIPTS)
-	@echo "All scripts pass shellcheck."
+	@for f in $(SCRIPTS) .zshrc .zimrc; do zsh -n $$f || exit 1; done
+	@echo "All scripts pass shellcheck and zsh -n."
+
+test: ## Smoke-test link.sh against a temporary HOME
+	@zsh $(DOTFILES_DIR)/tests/link_test.sh
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*##' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'

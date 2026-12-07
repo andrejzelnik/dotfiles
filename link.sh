@@ -42,11 +42,11 @@ fi
 # Git identity (stored in ~/.gitconfig.local, not tracked)
 [[ -f ~/.gitconfig.local ]] || touch ~/.gitconfig.local
 
+# Linked even before VS Code is installed (install.sh links before brew bundle);
+# VS Code picks up the existing settings.json on first launch
 VSCODE_USER_DIR="$HOME/Library/Application Support/Code/User"
-if command -v code &>/dev/null || [[ -d "$VSCODE_USER_DIR" ]]; then
-  mkdir -p "$VSCODE_USER_DIR"
-  link_file "$DOTFILES_DIR/vscode/settings.json" "$VSCODE_USER_DIR/settings.json"
-fi
+mkdir -p "$VSCODE_USER_DIR"
+link_file "$DOTFILES_DIR/vscode/settings.json" "$VSCODE_USER_DIR/settings.json"
 
 # Claude Code global preferences
 mkdir -p ~/.claude
