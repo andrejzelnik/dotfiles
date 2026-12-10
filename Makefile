@@ -17,10 +17,12 @@ update: ## Pull dotfiles and private Claude skills, re-link (fast, no package ch
 	@echo "Updated."
 
 # brew update runs explicitly: .zshrc sets HOMEBREW_NO_AUTO_UPDATE, so brew bundle
-# would otherwise upgrade against a stale formula index
+# would otherwise upgrade against a stale formula index. brew upgrade then catches
+# dependencies (e.g. libgcrypt for gnupg) that brew bundle only upgrades with their parent
 upgrade: update ## update, then install/upgrade brew packages, mise tools and Zim modules
 	@brew update
 	@HOMEBREW_ACCEPT_EULA=Y brew bundle --file=$(DOTFILES_DIR)/Brewfile
+	@HOMEBREW_ACCEPT_EULA=Y brew upgrade
 	@mise install && mise upgrade
 	@$(ZIMFW) install && $(ZIMFW) update && $(ZIMFW) upgrade \
 		|| echo "warning: zim update failed; run 'zimfw install && zimfw update && zimfw upgrade' manually" >&2
