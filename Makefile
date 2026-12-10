@@ -4,21 +4,27 @@ SCRIPTS      := install.sh link.sh macos.sh tests/link_test.sh
 export ZIM_HOME ?= $(HOME)/.zim
 ZIMFW        := zsh $(ZIM_HOME)/zimfw.zsh
 
-.PHONY: install update link macos lint test help
+.PHONY: install update upgrade link macos lint test help
 
 install: ## Full setup from scratch
 	@zsh $(DOTFILES_DIR)/install.sh
 
-update: ## Pull latest (incl. private Claude skills), sync brew packages, mise tools and zim modules, re-link
+update: ## Pull dotfiles and private Claude skills, re-link (fast, no package changes)
 	@git -C $(DOTFILES_DIR) pull
 	@[ ! -d $(HOME)/.claude-skills-private ] || git -C $(HOME)/.claude-skills-private pull \
 		|| echo "warning: private skills pull failed; continuing" >&2
-	@HOMEBREW_ACCEPT_EULA=Y brew bundle --file=$(DOTFILES_DIR)/Brewfile
-	@mise install
-	@$(ZIMFW) install && $(ZIMFW) update && $(ZIMFW) upgrade \
-		|| echo "warning: zim update failed; run 'zimfw install && zimfw update && zimfw upgrade' manually" >&2
 	@zsh $(DOTFILES_DIR)/link.sh
 	@echo "Updated."
+
+# brew update runs explicitly: .zshrc sets HOMEBREW_NO_AUTO_UPDATE, so brew bundle
+# would otherwise upgrade against a stale formula index
+upgrade: update ## update, then install/upgrade brew packages, mise tools and Zim modules
+	@brew update
+	@HOMEBREW_ACCEPT_EULA=Y brew bundle --file=$(DOTFILES_DIR)/Brewfile
+	@mise install && mise upgrade
+	@$(ZIMFW) install && $(ZIMFW) update && $(ZIMFW) upgrade \
+		|| echo "warning: zim update failed; run 'zimfw install && zimfw update && zimfw upgrade' manually" >&2
+	@echo "Upgraded."
 
 link: ## Re-link dotfiles only
 	@zsh $(DOTFILES_DIR)/link.sh
