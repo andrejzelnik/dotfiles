@@ -90,4 +90,15 @@ output="$(HOME="$ALIAS_HOME" zsh "$ALIAS_HOME/.dotfiles/link.sh" 2>&1)" || fail 
 check_alias_links 2
 [[ "$output" != *replacing* ]] || fail "alias run 2 replaced links: $output"
 
-print -P "%F{green}✓%f link.sh: fresh, repeated and ~/.dotfiles runs OK"
+# A malformed ~/.docker/config.json is left untouched, warned about, and doesn't stop
+# the links that come after the Docker step
+BROKEN_HOME="$TEST_HOME/broken-docker-home"
+mkdir -p "$BROKEN_HOME/.docker"
+print '{"auths": {,}' > "$BROKEN_HOME/.docker/config.json"
+output="$(HOME="$BROKEN_HOME" zsh "$DOTFILES_DIR/link.sh" 2>&1)" \
+  || fail "link.sh failed with a malformed Docker config: $output"
+[[ "$output" == *"skipping the Docker Keychain setup"* ]] || fail "no warning for the malformed Docker config"
+[[ "$(<"$BROKEN_HOME/.docker/config.json")" == '{"auths": {,}' ]] || fail "malformed Docker config was modified"
+[[ -L "$BROKEN_HOME/.claude/CLAUDE.md" ]] || fail "links after the Docker step were skipped"
+
+print -P "%F{green}✓%f link.sh: fresh, repeated, ~/.dotfiles and broken Docker config runs OK"

@@ -60,24 +60,45 @@ link_file "${HOMEBREW_PREFIX:-/opt/homebrew}/lib/docker/cli-plugins" ~/.docker/c
 
 # Docker registry logins in the macOS Keychain (docker-credential-helper) instead of
 # base64 in ~/.docker/config.json. The file stays untracked; only credsStore is added
+# A broken file only skips this step (with a warning) so the remaining links still happen
 python3 - ~/.docker/config.json <<'EOF'
-import json, os, sys
+import json, os, sys, tempfile
 path = sys.argv[1]
+
+def skip(reason):
+    print(f"! {path}: {reason}; skipping the Docker Keychain setup", file=sys.stderr)
+    sys.exit(0)
+
 cfg = {}
 if os.path.exists(path):
-    with open(path) as f:
-        cfg = json.load(f)
+    try:
+        with open(path) as f:
+            cfg = json.load(f)
+    except (OSError, ValueError) as e:
+        skip(f"can't read it ({e})")
+if not isinstance(cfg, dict):
+    skip("not a JSON object")
+
 store = cfg.get("credsStore")
 if store is None:
     cfg["credsStore"] = "osxkeychain"
-    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-    with os.fdopen(fd, "w") as f:
-        json.dump(cfg, f, indent="\t")
-        f.write("\n")
+    # Write a temp file and rename it, so a failed write can't truncate existing logins
+    mode = os.stat(path).st_mode & 0o777 if os.path.exists(path) else 0o600
+    try:
+        fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".config.json.")
+        with os.fdopen(fd, "w") as f:
+            json.dump(cfg, f, indent="\t")
+            f.write("\n")
+        os.chmod(tmp, mode)
+        os.replace(tmp, path)
+    except OSError as e:
+        skip(f"can't write it ({e})")
     print(f"Set credsStore=osxkeychain in {path}")
 elif store != "osxkeychain":
     print(f"! {path}: credsStore is '{store}', leaving it", file=sys.stderr)
-if any("auth" in v for v in cfg.get("auths", {}).values()):
+
+auths = cfg.get("auths")
+if isinstance(auths, dict) and any(isinstance(v, dict) and "auth" in v for v in auths.values()):
     print(f"! {path} still holds plain-text logins; run docker logout/login to move them to the Keychain", file=sys.stderr)
 EOF
 
