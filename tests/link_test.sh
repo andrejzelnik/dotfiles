@@ -69,4 +69,25 @@ run_link 2
 check_all_links
 check_backup
 
-print -P "%F{green}✓%f link.sh: fresh and repeated runs OK"
+# With ~/.dotfiles pointing at the checkout, links go through ~/.dotfiles whether
+# link.sh is run via the real path (like make) or via ~/.dotfiles (like install.sh)
+ALIAS_HOME="$TEST_HOME/alias-home"
+mkdir -p "$ALIAS_HOME"
+ln -s "$DOTFILES_DIR" "$ALIAS_HOME/.dotfiles"
+check_alias_links() {
+  local skill
+  [[ "$(readlink "$ALIAS_HOME/.zshrc")" == "$ALIAS_HOME/.dotfiles/.zshrc" ]] \
+    || fail "alias run $1: .zshrc -> $(readlink "$ALIAS_HOME/.zshrc"), expected via ~/.dotfiles"
+  for skill in "$DOTFILES_DIR"/claude/skills/*/; do
+    skill="$(basename "$skill")"
+    [[ "$(readlink "$ALIAS_HOME/.claude/skills/$skill")" == "$ALIAS_HOME/.dotfiles/claude/skills/$skill" ]] \
+      || fail "alias run $1: skill $skill not linked via ~/.dotfiles"
+  done
+}
+HOME="$ALIAS_HOME" zsh "$DOTFILES_DIR/link.sh" >/dev/null || fail "link.sh failed (alias run 1)"
+check_alias_links 1
+output="$(HOME="$ALIAS_HOME" zsh "$ALIAS_HOME/.dotfiles/link.sh" 2>&1)" || fail "link.sh failed (alias run 2)"
+check_alias_links 2
+[[ "$output" != *replacing* ]] || fail "alias run 2 replaced links: $output"
+
+print -P "%F{green}✓%f link.sh: fresh, repeated and ~/.dotfiles runs OK"

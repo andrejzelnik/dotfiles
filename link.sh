@@ -4,6 +4,11 @@
 set -e
 
 DOTFILES_DIR="${DOTFILES_DIR:-$(cd "$(dirname "$0")" && pwd)}"
+# Link through ~/.dotfiles when it is this checkout, so the links don't flip between
+# ~/.dotfiles and the real path depending on how link.sh was started (make resolves it)
+if [[ "$DOTFILES_DIR" != "$HOME/.dotfiles" && "$DOTFILES_DIR" -ef "$HOME/.dotfiles" ]]; then
+  DOTFILES_DIR="$HOME/.dotfiles"
+fi
 BACKUP_DIR="$HOME/.dotfiles-backup"
 
 # Back up existing file (if it's a real file, not already a symlink) then symlink
