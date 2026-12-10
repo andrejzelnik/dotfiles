@@ -34,6 +34,8 @@ check_all_links() {
     skill="$(basename "$skill")"
     check_link "claude/skills/$skill" ".claude/skills/$skill"
   done
+  [[ "$(readlink "$TEST_HOME/.docker/cli-plugins")" == "${HOMEBREW_PREFIX:-/opt/homebrew}/lib/docker/cli-plugins" ]] \
+    || fail ".docker/cli-plugins does not link to Homebrew's Docker plugins"
   [[ -f "$TEST_HOME/.gitconfig.local" ]] || fail ".gitconfig.local was not created"
 }
 

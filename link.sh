@@ -48,6 +48,11 @@ VSCODE_USER_DIR="$HOME/Library/Application Support/Code/User"
 mkdir -p "$VSCODE_USER_DIR"
 link_file "$DOTFILES_DIR/vscode/settings.json" "$VSCODE_USER_DIR/settings.json"
 
+# Docker CLI plugins (compose, buildx) from Homebrew; a link instead of
+# cliPluginsExtraDirs in ~/.docker/config.json, which `docker login` writes to
+mkdir -p ~/.docker
+link_file "${HOMEBREW_PREFIX:-/opt/homebrew}/lib/docker/cli-plugins" ~/.docker/cli-plugins
+
 # Claude Code global preferences
 mkdir -p ~/.claude
 link_file "$DOTFILES_DIR/claude/CLAUDE.md" ~/.claude/CLAUDE.md

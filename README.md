@@ -27,6 +27,7 @@ To link the dotfiles without installing anything, run `make -C ~/.dotfiles link`
 
 - tmux plugins: start tmux and press `prefix` + `I` (prefix is `Ctrl-a`)
 - Private Claude skills: if the clone was skipped (no SSH key yet), clone `git@github.com:andrejzelnik/claude-skills-private.git` to `~/.claude-skills-private` and run `make -C ~/.dotfiles link`
+- Docker: start the engine with `colima start` (or `brew services start colima` to run it at login)
 - Machine-specific settings go in `~/.gitconfig.local` and `~/.ssh/config.local` (not tracked)
 
 ## Makefile targets
@@ -57,6 +58,7 @@ Symlinks mean edits take effect immediately; run `make -C ~/.dotfiles link` only
 |---|---|
 | Shell | zsh, Zim, Starship prompt |
 | Terminal | tmux, bash-completion, fzf, fd, ripgrep, zoxide, bat, lazygit |
+| Containers | colima, docker CLI, docker compose, docker buildx, lazydocker |
 | Cloud | azure-cli, awscli, kubectl, helm, k9s, kubectx, sops |
 | IaC | terraform, vault, terragrunt, tflint (via mise), infracost |
 | Data | jq, yq, duckdb, libpq (psql), mssql-tools18 |
