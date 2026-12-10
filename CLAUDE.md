@@ -18,7 +18,7 @@ macOS (Apple Silicon) dotfiles symlinked to `$HOME` via `install.sh`.
 
 - `link.sh` (called by `install.sh` and `make link`) backs up to `~/.dotfiles-backup/` before linking
 - `.gitconfig.local` and `.ssh/config.local` for untracked local overrides
-- Shell scripts must pass `shellcheck` (pre-commit hook)
+- Pre-commit hook: `shellcheck` (via `make lint`) and `gitleaks` on staged changes
 
 ## Tasks
 
