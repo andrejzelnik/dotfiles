@@ -1,6 +1,8 @@
 #!/usr/bin/env zsh
 # macOS system preferences — run once on a new machine
 
+set -e
+
 # Dock
 defaults write com.apple.dock autohide          -bool true
 defaults write com.apple.dock tilesize          -int 24
@@ -28,9 +30,11 @@ defaults write com.apple.screencapture type            -string "png"
 defaults write com.apple.screencapture disable-shadow  -bool true
 
 # Terminal — Nerd Font so starship prompt icons render (installed via Brewfile)
-osascript -e 'tell application "Terminal" to set font name of default settings to "JetBrainsMonoNFM-Regular"' 2>/dev/null || true
+if ! osascript -e 'tell application "Terminal" to set font name of default settings to "JetBrainsMonoNFM-Regular"'; then
+  print -P "%F{yellow}!%f Could not set the Terminal font (Automation permission denied?); set JetBrainsMono Nerd Font Mono in Terminal → Settings → Profiles"
+fi
 
-# Apply
+# Apply (killall fails only if the process isn't running)
 killall Dock    2>/dev/null || true
 killall Finder  2>/dev/null || true
 
