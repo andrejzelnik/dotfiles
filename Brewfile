@@ -22,6 +22,7 @@ brew "colima"
 brew "docker"
 brew "docker-compose"
 brew "docker-buildx"
+brew "docker-credential-helper"  # registry logins in the macOS Keychain
 brew "lazydocker"
 
 # Cloud & infrastructure
