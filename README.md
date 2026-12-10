@@ -53,6 +53,28 @@ Symlinks mean edits take effect immediately; run `make -C ~/.dotfiles link` only
 
 ---
 
+## Client CA certificates (TLS inspection)
+
+`.zshrc` sets `SSL_CERT_FILE` to Homebrew's CA bundle. That bundle includes CAs trusted for SSL in the **System** keychain, but only as of its last rebuild – not the login keychain, and not CAs added later. On a network that inspects TLS:
+
+```sh
+# 1. Trust the client's CA system-wide for SSL (asks for your password)
+sudo security add-trusted-cert -d -r trustRoot -p ssl -k /Library/Keychains/System.keychain client-ca.pem
+
+# 2. Rebuild Homebrew's bundle (curl, git, OpenSSL and other SSL_CERT_FILE users)
+brew postinstall ca-certificates
+```
+
+Tools with their own bundles ignore `SSL_CERT_FILE`; point them at it per project in `.envrc` (ignored globally):
+
+```sh
+export REQUESTS_CA_BUNDLE="$SSL_CERT_FILE"   # az, pip, Python requests
+export AWS_CA_BUNDLE="$SSL_CERT_FILE"        # AWS CLI
+export NODE_EXTRA_CA_CERTS=/path/to/client-ca.pem
+```
+
+When the engagement ends, remove the CA (`sudo security delete-certificate -c "<CA common name>" /Library/Keychains/System.keychain`) and run `brew postinstall ca-certificates` again.
+
 ## What's installed
 
 | Category | Tools |
