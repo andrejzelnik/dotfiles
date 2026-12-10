@@ -36,6 +36,7 @@ complete -C "$(brew --prefix)/bin/aws_completer" aws
 export GPG_TTY=$(tty)
 
 # macOS /etc/ssl/cert.pem still trusts distrusted roots; use Homebrew's curated bundle
+# (adds System keychain CAs on rebuild; client CAs: see README)
 [[ -f "$(brew --prefix)/etc/ca-certificates/cert.pem" ]] && export SSL_CERT_FILE="$(brew --prefix)/etc/ca-certificates/cert.pem"
 
 # fzf
