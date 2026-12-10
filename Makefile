@@ -1,5 +1,8 @@
 DOTFILES_DIR := $(CURDIR)
 SCRIPTS      := install.sh link.sh macos.sh tests/link_test.sh
+# zimfw.zsh builds all its paths from ZIM_HOME
+export ZIM_HOME ?= $(HOME)/.zim
+ZIMFW        := zsh $(ZIM_HOME)/zimfw.zsh
 
 .PHONY: install update link macos lint test help
 
@@ -12,7 +15,7 @@ update: ## Pull latest (incl. private Claude skills), sync brew packages, mise t
 		|| echo "warning: private skills pull failed; continuing" >&2
 	@HOMEBREW_ACCEPT_EULA=Y brew bundle --file=$(DOTFILES_DIR)/Brewfile
 	@mise install
-	@zsh -c 'source ~/.zshrc 2>/dev/null && zimfw install && zimfw update && zimfw upgrade' \
+	@$(ZIMFW) install && $(ZIMFW) update && $(ZIMFW) upgrade \
 		|| echo "warning: zim update failed; run 'zimfw install && zimfw update && zimfw upgrade' manually" >&2
 	@zsh $(DOTFILES_DIR)/link.sh
 	@echo "Updated."
