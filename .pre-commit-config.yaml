@@ -8,3 +8,10 @@ repos:
         language: system
         types: [shell]
         pass_filenames: false
+      # Push protection only checks known token formats at push time; this stops a
+      # secret before it enters local history (e.g. one an extension wrote to vscode/settings.json)
+      - id: gitleaks
+        name: gitleaks (staged changes)
+        entry: gitleaks git --pre-commit --staged --redact --verbose --no-banner
+        language: system
+        pass_filenames: false
