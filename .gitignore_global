@@ -22,6 +22,8 @@ node_modules/
 # Secrets & credentials
 .env.local
 .env.*.local
+# direnv files often export secrets; a repo that tracks .envrc on purpose is unaffected
+.envrc
 *.pem
 *.key
 credentials.json
