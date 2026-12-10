@@ -53,6 +53,29 @@ link_file "$DOTFILES_DIR/vscode/settings.json" "$VSCODE_USER_DIR/settings.json"
 mkdir -p ~/.docker
 link_file "${HOMEBREW_PREFIX:-/opt/homebrew}/lib/docker/cli-plugins" ~/.docker/cli-plugins
 
+# Docker registry logins in the macOS Keychain (docker-credential-helper) instead of
+# base64 in ~/.docker/config.json. The file stays untracked; only credsStore is added
+python3 - ~/.docker/config.json <<'EOF'
+import json, os, sys
+path = sys.argv[1]
+cfg = {}
+if os.path.exists(path):
+    with open(path) as f:
+        cfg = json.load(f)
+store = cfg.get("credsStore")
+if store is None:
+    cfg["credsStore"] = "osxkeychain"
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as f:
+        json.dump(cfg, f, indent="\t")
+        f.write("\n")
+    print(f"Set credsStore=osxkeychain in {path}")
+elif store != "osxkeychain":
+    print(f"! {path}: credsStore is '{store}', leaving it", file=sys.stderr)
+if any("auth" in v for v in cfg.get("auths", {}).values()):
+    print(f"! {path} still holds plain-text logins; run docker logout/login to move them to the Keychain", file=sys.stderr)
+EOF
+
 # Claude Code global preferences
 mkdir -p ~/.claude
 link_file "$DOTFILES_DIR/claude/CLAUDE.md" ~/.claude/CLAUDE.md

@@ -59,7 +59,7 @@ Symlinks mean edits take effect immediately; run `make -C ~/.dotfiles link` only
 |---|---|
 | Shell | zsh, Zim, Starship prompt |
 | Terminal | tmux, bash-completion, fzf, fd, ripgrep, zoxide, bat, lazygit |
-| Containers | colima, docker CLI, docker compose, docker buildx, lazydocker |
+| Containers | colima, docker CLI, docker compose, docker buildx, docker-credential-helper (Keychain), lazydocker |
 | Cloud | azure-cli, awscli, kubectl, helm, k9s, kubectx, sops |
 | IaC | terraform, vault, terragrunt, tflint (via mise), infracost |
 | Data | jq, yq, duckdb, libpq (psql), mssql-tools18 |

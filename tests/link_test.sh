@@ -37,6 +37,8 @@ check_all_links() {
   [[ "$(readlink "$TEST_HOME/.docker/cli-plugins")" == "${HOMEBREW_PREFIX:-/opt/homebrew}/lib/docker/cli-plugins" ]] \
     || fail ".docker/cli-plugins does not link to Homebrew's Docker plugins"
   [[ -f "$TEST_HOME/.gitconfig.local" ]] || fail ".gitconfig.local was not created"
+  python3 -c 'import json, sys; c = json.load(open(sys.argv[1])); sys.exit(c != {"auths": {}, "currentContext": "colima", "credsStore": "osxkeychain"})' \
+    "$TEST_HOME/.docker/config.json" || fail ".docker/config.json: credsStore not added or other keys lost"
 }
 
 # Exactly one backup (the pre-existing .zshrc) with its original content
@@ -54,6 +56,9 @@ run_link() {
 
 # A real file in place must be backed up, not overwritten
 print "original" > "$TEST_HOME/.zshrc"
+# An existing Docker config keeps its keys; only credsStore is added
+mkdir -p "$TEST_HOME/.docker"
+print '{"auths": {}, "currentContext": "colima"}' > "$TEST_HOME/.docker/config.json"
 
 run_link 1
 check_all_links
