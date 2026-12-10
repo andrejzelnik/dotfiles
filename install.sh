@@ -131,4 +131,4 @@ else
 fi
 
 print ""
-print "To update: git -C ~/.dotfiles pull  (or 'make update')"
+print "To update: make -C ~/.dotfiles update  (dotfiles only) or upgrade  (also packages)"

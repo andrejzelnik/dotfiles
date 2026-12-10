@@ -35,7 +35,8 @@ To link the dotfiles without installing anything, run `make -C ~/.dotfiles link`
 | Target | Description |
 |--------|-------------|
 | `make install` | Full setup from scratch |
-| `make update` | Pull latest (incl. private Claude skills) + sync brew packages, mise tools and zim modules + re-link |
+| `make update` | Pull latest dotfiles and private Claude skills + re-link (no package changes) |
+| `make upgrade` | `update`, then install/upgrade brew packages, mise tools and Zim modules |
 | `make link` | Re-link dotfiles only (runs `link.sh`) |
 | `make macos` | Apply macOS system defaults |
 | `make lint` | Run shellcheck and zsh syntax checks on all shell scripts |
@@ -44,8 +45,8 @@ To link the dotfiles without installing anything, run `make -C ~/.dotfiles link`
 ## Updating
 
 ```sh
-git -C ~/.dotfiles pull         # dotfiles only
-make -C ~/.dotfiles update      # also brew packages, mise tools, Zim modules
+make -C ~/.dotfiles update      # dotfiles and private skills, re-link
+make -C ~/.dotfiles upgrade     # also brew packages, mise tools, Zim modules
 ```
 
 Symlinks mean edits take effect immediately; run `make -C ~/.dotfiles link` only when files are added or moved.
