@@ -13,10 +13,16 @@ brew "bat"
 brew "eza"
 brew "gh"
 brew "lazygit"
-brew "lazydocker"
 brew "bottom"
 brew "dust"
 brew "atuin"
+
+# Containers (colima runs the Docker engine in a VM; free for commercial use)
+brew "colima"
+brew "docker"
+brew "docker-compose"
+brew "docker-buildx"
+brew "lazydocker"
 
 # Cloud & infrastructure
 brew "awscli"
