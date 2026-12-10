@@ -1,0 +1,10 @@
+version: 2
+updates:
+  # Keep workflow actions (actions/checkout, …) current; the only dependency
+  # type here that Dependabot supports (no Brewfile or mise support)
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci
