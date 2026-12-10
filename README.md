@@ -27,7 +27,7 @@ To link the dotfiles without installing anything, run `make -C ~/.dotfiles link`
 
 - tmux plugins: start tmux and press `prefix` + `I` (prefix is `Ctrl-a`)
 - Private Claude skills: if the clone was skipped (no SSH key yet), clone `git@github.com:andrejzelnik/claude-skills-private.git` to `~/.claude-skills-private` and run `make -C ~/.dotfiles link`
-- Docker: start the engine with `colima start` (or `brew services start colima` to run it at login)
+- Docker: first start the engine with `colima start --ssh-config=false` – otherwise colima adds a machine-specific `Include` to `~/.ssh/config`, which is linked to this repo. colima saves the setting, so later `colima start` (or `brew services start colima` to run it at login) needs no flag
 - Machine-specific settings go in `~/.gitconfig.local` and `~/.ssh/config.local` (not tracked)
 
 ## Makefile targets
