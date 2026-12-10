@@ -1,7 +1,3 @@
----
-model: claude-opus-4-7
----
-
 # Dotfiles
 
 macOS (Apple Silicon) dotfiles symlinked to `$HOME` via `install.sh`.
