@@ -16,8 +16,11 @@ jobs:
       - run: sudo apt-get -qq update && sudo apt-get -qq install -y --no-install-recommends zsh
       - run: make lint
 
+  # link.sh only creates symlinks under $HOME, so Linux + zsh is enough;
+  # macOS runners often waited 5+ minutes (or never started) after merges
   link-test:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y --no-install-recommends zsh
       - run: make test
